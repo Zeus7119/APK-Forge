@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APK Forge — حوّل مشروعك إلى تطبيق</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--tx:#141a33;--mu:#6b7394;--bd:#e4e8f4;--ac:#6c5ce7;--ac2:#00c2ff;--ok:#16a34a;--er:#e5484d;--sh:0 8px 30px rgba(40,50,110,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1020;--card:#161a30;--tx:#eef0ff;--mu:#8e95b8;--bd:#262b4a;--sh:0 8px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1020;--card:#161a30;--tx:#eef0ff;--mu:#8e95b8;--bd:#262b4a;--sh:0 8px 30px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}body{background:var(--bg);color:var(--tx);font:500 15px/1.6 Tajawal,system-ui,sans-serif;min-height:100%;padding-bottom:110px}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.hero{border-radius:24px;padding:22px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:flex;gap:16px;align-items:center;box-shadow:var(--sh)}
+.hero h1{margin:0;font-size:22px;font-weight:800}.hero p{margin:2px 0 0;opacity:.9;font-size:13px}
+.pv{width:68px;height:68px;border-radius:18px;flex:none;background:#fff3;display:grid;place-items:center;overflow:hidden;border:2px solid #fff6}
+.pv img{width:100%;height:100%;object-fit:cover}.pv b{font-size:30px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-top:14px;box-shadow:var(--sh)}
+.card h2{margin:0 0 12px;font-size:15px;font-weight:800;display:flex;gap:8px;align-items:center}
+.card h2 i{font-style:normal;width:26px;height:26px;border-radius:9px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:13px}
+label.l{display:block;font-size:12.5px;color:var(--mu);margin:10px 0 5px}
+input[type=text],input[type=number],input[type=url],select{width:100%;padding:12px 14px;border-radius:13px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;outline:none;transition:.15s}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 4px #6c5ce722}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:4px;gap:4px;border:1px solid var(--bd)}
+.seg button{flex:1;border:0;background:none;color:var(--mu);padding:10px 6px;border-radius:11px;font:inherit;font-weight:700;cursor:pointer;transition:.15s}
+.seg button.on{background:var(--ac);color:#fff;box-shadow:0 4px 14px #6c5ce755}
+.drop{border:2px dashed var(--bd);border-radius:16px;padding:20px;text-align:center;color:var(--mu);cursor:pointer;transition:.15s;margin-top:10px}
+.drop:hover,.drop.ov{border-color:var(--ac);background:#6c5ce711}.drop b{color:var(--tx);display:block}
+.drop.ok{border-style:solid;border-color:var(--ok);color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 13px;border-radius:999px;border:1.5px solid var(--bd);background:var(--bg);cursor:pointer;font-weight:700;font-size:13px;color:var(--mu);user-select:none;transition:.15s}
+.chip.on{background:#6c5ce71a;border-color:var(--ac);color:var(--ac)}.chip.lock{opacity:.6;cursor:default}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--bd)}
+.tg:last-child{border:0}.tg small{display:block;color:var(--mu);font-size:12px;font-weight:400}
+.sw{position:relative;width:46px;height:27px;flex:none}.sw input{display:none}
+.sw span{position:absolute;inset:0;background:var(--bd);border-radius:99px;transition:.2s}
+.sw span:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px #0003}
+.sw input:checked+span{background:var(--ac)}.sw input:checked+span:after{transform:translateX(-19px)}
+details summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between}
+details summary:after{content:"▾";color:var(--mu)}details[open] summary:after{content:"▴"}
+.color{display:flex;gap:10px;align-items:center}.color input{width:52px;height:44px;border:0;background:none;padding:0}
+.bar{position:fixed;inset:auto 0 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%);z-index:5}
+.go{max-width:608px;margin:0 auto;display:block;width:100%;border:0;padding:16px;border-radius:16px;font:inherit;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 10px 26px #6c5ce755;cursor:pointer}
+.go:disabled{opacity:.6}
+.log{font-size:13px;color:var(--mu)}.log div{padding:3px 0}.log .d{color:var(--ok)}.log .e{color:var(--er)}
+ol{padding-inline-start:20px;margin:6px 0}code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:12px;direction:ltr;display:inline-block}
+.hide{display:none}.err{color:var(--er);font-size:12px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hero"><div class="pv" id="pv"><b>⚡</b></div><div><h1 id="pvn">APK Forge</h1><p>حوّل صفحات HTML والمواقع والمشاريع (ZIP) إلى تطبيق أندرويد جاهز للبناء</p></div></div>
+
+ <div class="card"><h2><i>1</i>مصدر التطبيق</h2>
+  <div class="seg" id="srcSeg"><button data-v="zip" class="on">📦 مشروع ZIP</button><button data-v="html">📄 ملف HTML</button><button data-v="url">🌐 رابط موقع</button></div>
+  <div id="fileBox"><div class="drop" id="drop"><b id="dropT">اضغط لاختيار الملف أو اسحبه هنا</b><span id="dropS">يجب أن يحتوي المشروع على index.html</span></div><input type="file" id="file" class="hide"></div>
+  <div id="urlBox" class="hide"><label class="l">رابط الموقع</label><input type="url" id="url" placeholder="https://example.com" dir="ltr"></div>
+ </div>
+
+ <div class="card"><h2><i>2</i>معلومات التطبيق</h2>
+  <label class="l">اسم التطبيق</label><input type="text" id="name" placeholder="مثال: متجري">
+  <label class="l">معرّف الحزمة (Package ID)</label><input type="text" id="pkg" dir="ltr">
+  <div class="err hide" id="pkgE">صيغة غير صحيحة، مثال: com.mycompany.app</div>
+  <div class="row"><div><label class="l">رقم الإصدار</label><input type="text" id="vn" value="1.0.0" dir="ltr"></div><div><label class="l">رمز الإصدار</label><input type="number" id="vc" value="1" min="1"></div></div>
+ </div>
+
+ <div class="card"><h2><i>3</i>أيقونة التطبيق</h2>
+  <div class="drop" id="iconDrop"><b id="iconT">اختر صورة PNG / JPG</b><span>يُفضّل 512×512 مربعة — تُولَّد جميع الأحجام تلقائياً</span></div><input type="file" id="icon" accept="image/*" class="hide">
+ </div>
+
+ <div class="card"><h2><i>4</i>نوع الحزمة</h2>
+  <div class="seg" id="typeSeg"><button data-v="apk" class="on">APK للتثبيت المباشر</button><button data-v="aab">AAB لمتجر Play</button></div>
+ </div>
+
+ <div class="card"><h2><i>5</i>الأذونات</h2><div class="chips" id="perms"></div></div>
+
+ <div class="card"><h2><i>6</i>العرض والمظهر</h2>
+  <div class="row"><div><label class="l">اتجاه الشاشة</label><select id="ori"><option value="unspecified">تلقائي</option><option value="portrait">عمودي</option><option value="landscape">أفقي</option></select></div>
+  <div><label class="l">لون الشريط والتحميل</label><div class="color"><input type="color" id="col" value="#6c5ce7"><span id="colv" dir="ltr">#6c5ce7</span></div></div></div>
+  <div class="tg"><div>ملء الشاشة<small>إخفاء شريط الحالة</small></div><label class="sw"><input type="checkbox" id="fs"><span></span></label></div>
+  <div class="tg"><div>إبقاء الشاشة مضاءة<small>مفيد للألعاب والمشغلات</small></div><label class="sw"><input type="checkbox" id="keep"><span></span></label></div>
+ </div>
+
+ <div class="card"><details><summary>⚙️ خيارات متقدمة</summary>
+  <div class="row"><div><label class="l">أدنى إصدار أندرويد</label><select id="minsdk"><option value="21">5.0 (21)</option><option value="23" selected>6.0 (23)</option><option value="26">8.0 (26)</option><option value="28">9.0 (28)</option></select></div>
+  <div><label class="l">إصدار الهدف</label><select id="tsdk"><option value="33">13 (33)</option><option value="34" selected>14 (34)</option></select></div></div>
+  <label class="l">User-Agent مخصص (اختياري)</label><input type="text" id="ua" dir="ltr">
+  <div class="tg"><div>تفعيل JavaScript<small>مطلوب لمعظم المواقع</small></div><label class="sw"><input type="checkbox" id="js" checked><span></span></label></div>
+  <div class="tg"><div>التخزين المحلي<small>localStorage و IndexedDB</small></div><label class="sw"><input type="checkbox" id="dom" checked><span></span></label></div>
+  <div class="tg"><div>السماح بالتكبير<small>بالإصبعين</small></div><label class="sw"><input type="checkbox" id="zoom"><span></span></label></div>
+  <div class="tg"><div>تحميل الملفات<small>دعم الروابط القابلة للتنزيل</small></div><label class="sw"><input type="checkbox" id="dl" checked><span></span></label></div>
+  <div class="tg"><div>فتح الروابط الخارجية بالمتصفح<small>للمشاريع المحلية</small></div><label class="sw"><input type="checkbox" id="ext" checked><span></span></label></div>
+  <div class="tg"><div>السماح بـ HTTP غير المشفّر<small>cleartext traffic</small></div><label class="sw"><input type="checkbox" id="clr"><span></span></label></div>
+ </details></div>
+
+ <div class="card hide" id="out"><h2><i>✓</i>النتيجة</h2><div class="log" id="log"></div><div id="steps" class="hide">
+  <ol><li>أنشئ مستودعاً جديداً على GitHub وارفع محتويات الملف المضغوط (فك الضغط أولاً).</li><li>افتح تبويب <code>Actions</code> وانتظر انتهاء بناء <code>Build APK</code>.</li><li>نزّل التطبيق من <code>Artifacts</code>.</li></ol></div></div>
+</div>
+<div class="bar"><button class="go" id="go">⚡ إنشاء مشروع التطبيق</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const PERMS=[['INTERNET','الإنترنت','android.permission.INTERNET',1,1],['NET','حالة الشبكة','android.permission.ACCESS_NETWORK_STATE',1],['CAM','الكاميرا','android.permission.CAMERA'],['MIC','الميكروفون','android.permission.RECORD_AUDIO'],['LOC','الموقع','android.permission.ACCESS_FINE_LOCATION|android.permission.ACCESS_COARSE_LOCATION'],['IMG','الصور والملفات','android.permission.READ_MEDIA_IMAGES'],['NOT','الإشعارات','android.permission.POST_NOTIFICATIONS'],['VIB','الاهتزاز','android.permission.VIBRATE',1],['WAKE','منع السكون','android.permission.WAKE_LOCK']];
+const DANGER=['CAMERA','RECORD_AUDIO','ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION','READ_MEDIA_IMAGES','POST_NOTIFICATIONS'];
+const st={src:'zip',type:'apk',perms:new Set(PERMS.filter(p=>p[3]).map(p=>p[0])),file:null,icon:null,iconUrl:null};
+$('pkg').value='com.webapp.app'+Math.random().toString(36).slice(2,7);
+PERMS.forEach(p=>{const c=document.createElement('div');c.className='chip'+(st.perms.has(p[0])?' on':'')+(p[4]?' lock':'');c.textContent=p[1];if(!p[4])c.onclick=()=>{st.perms.has(p[0])?st.perms.delete(p[0]):st.perms.add(p[0]);c.classList.toggle('on')};$('perms').append(c)});
+function seg(id,key,cb){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));st[key]=b.dataset.v;cb&&cb()}}
+seg('srcSeg','src',()=>{const u=st.src==='url';$('fileBox').classList.toggle('hide',u);$('urlBox').classList.toggle('hide',!u);st.file=null;$('drop').classList.remove('ok');$('file').accept=st.src==='zip'?'.zip':'.html,.htm';$('dropT').textContent='اضغط لاختيار الملف أو اسحبه هنا';$('dropS').textContent=st.src==='zip'?'يجب أن يحتوي المشروع على index.html':'ملف HTML واحد'});
+seg('typeSeg','type');$('file').accept='.zip';
+$('name').oninput=()=>{$('pvn').textContent=$('name').value||'APK Forge';if(!st.iconUrl)drawDefault()};
+$('col').oninput=()=>{$('colv').textContent=$('col').value;if(!st.iconUrl)drawDefault()};
+function drawDefault(){$('pv').innerHTML='<b>'+(($('name').value||'⚡').trim()[0]||'⚡')+'</b>';$('pv').style.background=$('col').value}
+function pick(dropId,inputId,fn){const d=$(dropId),i=$(inputId);d.onclick=()=>i.click();i.onchange=()=>i.files[0]&&fn(i.files[0]);['dragover','dragenter'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('ov')}));['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('ov')}));d.addEventListener('drop',e=>e.dataTransfer.files[0]&&fn(e.dataTransfer.files[0]))}
+pick('drop','file',f=>{st.file=f;$('drop').classList.add('ok');$('dropT').textContent='✓ '+f.name;$('dropS').textContent=(f.size/1024).toFixed(0)+' KB';if(!$('name').value){$('name').value=f.name.replace(/\.[^.]+$/,'');$('name').oninput()}});
+pick('iconDrop','icon',f=>{st.icon=f;if(st.iconUrl)URL.revokeObjectURL(st.iconUrl);st.iconUrl=URL.createObjectURL(f);$('pv').innerHTML='<img src="'+st.iconUrl+'">';$('iconDrop').classList.add('ok');$('iconT').textContent='✓ '+f.name});
+const loadImg=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});
+async function iconBlobs(){const out={};const S={mdpi:48,hdpi:72,xhdpi:96,xxhdpi:144,xxxhdpi:192};let img=null;if(st.iconUrl)img=await loadImg(st.iconUrl);
+ for(const[k,s]of Object.entries(S)){const c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');
+  if(img){const m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,s,s)}else{x.fillStyle=$('col').value;x.fillRect(0,0,s,s);x.fillStyle='#fff';x.font='bold '+s*.55+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(($('name').value||'A').trim()[0].toUpperCase(),s/2,s/2+s*.03)}
+  out[k]=await new Promise(r=>c.toBlob(r,'image/png'))}return out}
+const log=(t,c)=>{const d=document.createElement('div');d.className=c||'';d.textContent=t;$('log').append(d)};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;').replace(/'/g,"\\'");
+const J=s=>JSON.stringify(s);
+function files(c){
+ const P=c.pkg,perm=[...st.perms].map(k=>PERMS.find(p=>p[0]===k)[2].split('|')).flat();
+ const manifest='<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n'+perm.map(p=>'    <uses-permission android:name="'+p+'"/>\n').join('')+
+ '    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/AppTheme" android:usesCleartextTraffic="'+c.clr+'" android:hardwareAccelerated="true">\n        <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="'+c.ori+'" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout">\n            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>\n        </activity>\n    </application>\n</manifest>\n';
+ const dang=[...new Set(perm.map(p=>p.split('.').pop()).filter(p=>DANGER.includes(p)))].map(p=>'"android.permission.'+p+'"').join(',');
+ const start=c.src==='url'?c.url:'https://appassets.androidplatform.net/assets/www/index.html';
+ const java=`package ${P};
+import android.app.*;import android.content.*;import android.net.Uri;import android.os.*;import android.view.*;import android.webkit.*;
+import androidx.webkit.WebViewAssetLoader;
+public class MainActivity extends Activity {
+  WebView wv; ValueCallback<Uri[]> cb;
+  static final boolean LOCAL = ${c.src!=='url'};
+  protected void onCreate(Bundle b) {
+    super.onCreate(b);
+    ${c.fs?'getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);':''}
+    ${c.keep?'getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);':''}
+    wv = new WebView(this); setContentView(wv);
+    WebSettings s = wv.getSettings();
+    s.setJavaScriptEnabled(${c.js}); s.setDomStorageEnabled(${c.dom});
+    s.setBuiltInZoomControls(${c.zoom}); s.setDisplayZoomControls(false); s.setSupportZoom(${c.zoom});
+    s.setMediaPlaybackRequiresUserGesture(false); s.setGeolocationEnabled(true); s.setAllowFileAccess(true);
+    s.setMixedContentMode(${c.clr?'WebSettings.MIXED_CONTENT_ALWAYS_ALLOW':'WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE'});
+    ${c.ua?'s.setUserAgentString('+J(c.ua)+');':''}
+    final WebViewAssetLoader loader = new WebViewAssetLoader.Builder().addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+    wv.setWebViewClient(new WebViewClient() {
+      public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return loader.shouldInterceptRequest(r.getUrl()); }
+      public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+        Uri u = r.getUrl(); String sc = u.getScheme();
+        if (sc != null && !sc.startsWith("http")) { try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) {} return true; }
+        if (${c.ext} && LOCAL && u.getHost() != null && !u.getHost().equals("appassets.androidplatform.net")) { startActivity(new Intent(Intent.ACTION_VIEW, u)); return true; }
+        return false;
+      }
+    });
+    wv.setWebChromeClient(new WebChromeClient() {
+      public void onPermissionRequest(final PermissionRequest r) { runOnUiThread(new Runnable() { public void run() { r.grant(r.getResources()); } }); }
+      public void onGeolocationPermissionsShowPrompt(String o, GeolocationPermissions.Callback c) { c.invoke(o, true, false); }
+      public boolean onShowFileChooser(WebView w, ValueCallback<Uri[]> c, FileChooserParams p) {
+        if (cb != null) cb.onReceiveValue(null); cb = c;
+        try { startActivityForResult(p.createIntent(), 1); } catch (Exception e) { cb = null; return false; }
+        return true;
+      }
+    });
+    ${c.dl?`wv.setDownloadListener(new DownloadListener() { public void onDownloadStart(String u, String ua, String cd, String mt, long l) {
+      try { DownloadManager.Request r = new DownloadManager.Request(Uri.parse(u)); r.setNotificationVisibility(1);
+        r.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, URLUtil.guessFileName(u, cd, mt));
+        ((DownloadManager) getSystemService(DOWNLOAD_SERVICE)).enqueue(r); } catch (Exception e) {} } });`:''}
+    String[] ps = {${dang}};
+    if (ps.length > 0 && Build.VERSION.SDK_INT >= 23) requestPermissions(ps, 7);
+    wv.loadUrl(${J(start)});
+  }
+  protected void onActivityResult(int rq, int rs, Intent d) {
+    if (rq == 1 && cb != null) { cb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(rs, d)); cb = null; }
+  }
+  public void onBackPressed() { if (wv.canGoBack()) wv.goBack(); else super.onBackPressed(); }
+}
+`;
+ const task=c.type==='aab'?'bundleRelease':'assembleRelease',art=c.type==='aab'?'app/build/outputs/bundle/release/*.aab':'app/build/outputs/apk/release/*.apk';
+ const yml=['name: Build APK','on:','  push:','  workflow_dispatch:','jobs:','  build:','    runs-on: ubuntu-latest','    steps:','      - uses: actions/checkout@v4','      - uses: actions/setup-java@v4','        with:','          distribution: temurin','          java-version: 17','      - uses: gradle/actions/setup-gradle@v4','        with:','          gradle-version: 8.7','      - run: gradle '+task+' --no-daemon','      - uses: actions/upload-artifact@v4','        with:','          name: '+(c.type==='aab'?'app-bundle':'app-apk'),'          path: '+art,''].join('\n');
+ return{
+ 'settings.gradle':"pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositories { google(); mavenCentral() } }\nrootProject.name = 'WebApp'\ninclude ':app'\n",
+ 'build.gradle':"plugins { id 'com.android.application' version '8.5.2' apply false }\n",
+ 'gradle.properties':'android.useAndroidX=true\norg.gradle.jvmargs=-Xmx2g\n',
+ 'app/build.gradle':`plugins { id 'com.android.application' }
+android {
+  namespace '${P}'
+  compileSdk 34
+  defaultConfig { applicationId '${P}'; minSdk ${c.min}; targetSdk ${c.tsdk}; versionCode ${c.vc}; versionName '${c.vn}' }
+  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
+`,
+ 'app/src/main/AndroidManifest.xml':manifest,
+ ['app/src/main/java/'+P.replace(/\./g,'/')+'/MainActivity.java']:java,
+ 'app/src/main/res/values/strings.xml':'<resources><string name="app_name">'+esc(c.name).replace(/\\'/g,"\\'")+'</string></resources>\n',
+ 'app/src/main/res/values/styles.xml':`<resources><style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar"><item name="android:statusBarColor">${c.col}</item><item name="android:windowBackground">@color/bg</item></style></resources>\n`,
+ 'app/src/main/res/values/colors.xml':`<resources><color name="bg">${c.col}</color></resources>\n`,
+ '.github/workflows/build.yml':yml,
+ 'README.txt':'APK Forge project\n1) Upload this folder to a GitHub repository\n2) Open Actions > Build APK\n3) Download the result from Artifacts\nNote: output is signed with the debug key. For Play Store, use your own keystore.\n'}}
+async function readSrc(zip,c){
+ if(c.src==='url')return;
+ if(!st.file)throw'اختر الملف أولاً';
+ if(c.src==='html'){zip.file('app/src/main/assets/www/index.html',await st.file.arrayBuffer());return}
+ const z=await JSZip.loadAsync(st.file);let names=Object.keys(z.files).filter(n=>!z.files[n].dir&&!n.startsWith('__MACOSX')&&!n.includes('.DS_Store'));
+ if(!names.length)throw'الملف المضغوط فارغ';
+ const tops=new Set(names.map(n=>n.split('/')[0]));let pre='';if(tops.size===1&&names.every(n=>n.includes('/')))pre=[...tops][0]+'/';
+ let idx=names.find(n=>n.slice(pre.length)==='index.html');
+ if(!idx){const h=names.filter(n=>/\.html?$/i.test(n)&&n.slice(pre.length).indexOf('/')<0);if(h.length===1){idx=h[0]}else throw'لم أجد index.html في جذر المشروع'}
+ for(const n of names){const rel=n.slice(pre.length);zip.file('app/src/main/assets/www/'+(n===idx?'index.html':rel),await z.files[n].async('uint8array'))}
+ log('تم استخراج '+names.length+' ملفاً','d')}
+async function saveBlob(name,blob){
+ if(window.AndroidBridge){const r=new FileReader();await new Promise(res=>{r.onload=res;r.readAsDataURL(blob)});AndroidBridge.saveFile(name,r.result.split(',')[1]);return}
+ const dl=(window.claude&&claude.use)?await claude.use('downloads'):null;
+ if(dl){await dl.save({filename:name,data:blob});return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+$('go').onclick=async()=>{
+ const c={src:st.src,type:st.type,name:$('name').value.trim(),pkg:$('pkg').value.trim(),vn:$('vn').value.trim()||'1.0.0',vc:+$('vc').value||1,url:$('url').value.trim(),ori:$('ori').value,col:$('col').value,fs:$('fs').checked,keep:$('keep').checked,min:$('minsdk').value,tsdk:$('tsdk').value,ua:$('ua').value.trim(),js:$('js').checked,dom:$('dom').checked,zoom:$('zoom').checked,dl:$('dl').checked,ext:$('ext').checked,clr:$('clr').checked};
+ $('out').classList.remove('hide');$('log').innerHTML='';$('steps').classList.add('hide');$('out').scrollIntoView({behavior:'smooth'});
+ const ok=/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(c.pkg);$('pkgE').classList.toggle('hide',ok);
+ try{
+  if(!c.name)throw'اكتب اسم التطبيق';if(!ok)throw'معرّف الحزمة غير صحيح';
+  if(c.src==='url'&&!/^https?:\/\//.test(c.url))throw'أدخل رابطاً صحيحاً يبدأ بـ https://';
+  $('go').disabled=true;log('جارٍ تجهيز المشروع…');
+  const zip=new JSZip(),f=files(c);for(const[k,v]of Object.entries(f))zip.file(k,v);
+  await readSrc(zip,c);
+  const ic=await iconBlobs();for(const[k,b]of Object.entries(ic))zip.file('app/src/main/res/mipmap-'+k+'/ic_launcher.png',b);log('تم توليد الأيقونات','d');
+  log('جارٍ الضغط…');const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});log('الحجم: '+(blob.size/1048576).toFixed(2)+' MB','d');
+  await saveBlob(c.pkg+'-project.zip',blob);log('✓ تم حفظ المشروع','d');$('steps').classList.remove('hide');
+ }catch(e){log('✕ '+(e&&e.message||e),'e')}finally{$('go').disabled=false}};
+</script>
+</body>
+</html>
